@@ -1,5 +1,7 @@
 """Paper palette: s1 clay, voice blue, clause olive, lexical plum; lighter 0.5B and darker GPT-OSS."""
 
+import re
+
 import matplotlib as mpl
 from matplotlib import font_manager
 import numpy as np
@@ -22,6 +24,7 @@ MODEL_DARK_COLORS = {
     "clause": "#4E5B3D",
     "lexical": "#685177",
 }
+CROSS_DOMAIN_MODEL_COLORS = {"0.5B": "#006D77", "3B": "#99264F"}
 BASE_COLOR = "#8C8C8C"
 RANDOM_COLOR = "#BDBDBD"
 CHANCE_COLOR = "#999999"
@@ -32,6 +35,19 @@ METRIC_STYLES = {
 SINGLE_COLUMN = 3.4
 DOUBLE_COLUMN = 7.0
 EXPORT_DPI = 300
+
+PAPER_TEXT_WIDTH = 4.8
+PAPER_TEXT = {
+    "font.family": "DejaVu Sans",
+    "font.size": 7.25,
+    "axes.labelsize": 7.75,
+    "axes.titlesize": 7.75,
+    "xtick.labelsize": 7,
+    "ytick.labelsize": 7,
+    "legend.fontsize": 7.25,
+    "pdf.fonttype": 42,
+}
+PAPER_EXAMPLE_TEXT = {**PAPER_TEXT, "font.size": 5.8, "axes.titlesize": 6.2}
 
 _AVAILABLE_FONTS = {entry.name for entry in font_manager.fontManager.ttflist}
 FONT_FAMILY = next(
@@ -86,6 +102,25 @@ def apply() -> None:
 def panel_title(ax, letter: str | None, title: str, **kwargs) -> None:
     prefix = rf"$\mathbf{{{letter}}}$  " if letter else ""
     ax.set_title(prefix + title, loc="left", **kwargs)
+
+
+def paper_panel_title(ax, letter: str, title: str) -> None:
+    ax.set_xlabel(f"({letter}) {title}", labelpad=4, loc="center")
+
+
+def line_spans(value, available, text_width):
+    """Yield character ranges for lines wrapped to a measured width."""
+    words = re.finditer(r"\S+", value)
+    first = next(words, None)
+    if first is None:
+        return
+    start, end = first.span()
+    for word in words:
+        if text_width(value[start:word.end()]) > available:
+            yield start, end
+            start = word.start()
+        end = word.end()
+    yield start, end
 
 
 def heatmap(ax, values, **kwargs):

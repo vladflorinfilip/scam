@@ -21,7 +21,7 @@ rules:
   voice:
     train: data/inputs/training_data/synthetic_ethics_voice_paired_train.jsonl
     eval: data/inputs/validation_data/synthetic_ethics_voice_paired_val.jsonl
-    adapter: checkpoints/qwen05b-cot-sft-voice-minimal (3)
+    adapter: checkpoints/qwen05b-cot-sft-voice
     saved_splits: data/experiments/residuals/ablations/l18/third_rule_l18/splits.json
   clause:
     train: data/inputs/training_data/synthetic_ethics_clause_order_paired_train.jsonl

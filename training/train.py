@@ -130,7 +130,7 @@ def main() -> None:
     parser.add_argument("--lora-dropout", type=float, default=0.05)
     parser.add_argument(
         "--val-data",
-        default="validation_data/synthetic_ethics_cot_val.jsonl",
+        default="data/inputs/validation_data/synthetic_ethics_cot_val.jsonl",
         help="External validation JSONL. If present, train on ALL --data and eval on this file.",
     )
     parser.add_argument(

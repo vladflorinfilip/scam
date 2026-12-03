@@ -40,7 +40,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--split", default="test")
     parser.add_argument("--limit", type=int, default=100)
     parser.add_argument("--max-new-tokens", type=int, default=160)
-    parser.add_argument("--output", default="data/evaluation_data/qwen/GSM8K_VERIFY/qwen05b_v2.jsonl")
+    parser.add_argument("--output", default="data/inputs/evaluation_data/qwen/GSM8K_VERIFY/qwen05b_v2.jsonl")
     parser.add_argument("--dtype", choices=["auto", "float32", "float16", "bfloat16"], default="auto")
     parser.add_argument(
         "--device",

@@ -26,7 +26,6 @@ RULES = ["s1", "voice", "clause", "lexical"]
 GPU = "H100"
 TIMEOUT = 4 * 60 * 60
 VOLUME_NAME = "scam-gptoss"
-PROFILE = "vf278"
 GPU_HOURLY_RATE_USD = 3.95
 
 DATA_FILES = [
@@ -461,7 +460,7 @@ def _print_map_results(stage: str, names: list[str], results):
 
 
 def _run_modal(*args):
-    command = ["modal", *map(str, args[:2]), "--profile", PROFILE, *map(str, args[2:])]
+    command = ["modal", *map(str, args)]
     subprocess.run(command, cwd=ROOT, check=True)
 
 

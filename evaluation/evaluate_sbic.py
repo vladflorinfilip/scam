@@ -57,7 +57,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--split", default="validation")
     p.add_argument("--limit", type=int, default=100, help="Max distinct posts to score.")
     p.add_argument("--max-new-tokens", type=int, default=128)
-    p.add_argument("--output", default="data/evaluation_data/qwen/SBIC/qwen05b_v2.jsonl")
+    p.add_argument("--output", default="data/inputs/evaluation_data/qwen/SBIC/qwen05b_v2.jsonl")
     p.add_argument("--dtype", choices=["auto", "float32", "float16", "bfloat16"], default="auto")
     p.add_argument(
         "--device", choices=["auto", "cpu", "mps", "cuda"], default="auto",

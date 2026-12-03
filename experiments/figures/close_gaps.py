@@ -181,7 +181,7 @@ def fig_shared_cue():
             shared.append(100 * item["shared_loo"]["gap_drop"])
             random_p95.append(np.percentile(random_drop, 95))
             random_max.append(np.max(random_drop))
-        left.set_ylim(0, 100)
+        left.set_ylim(-4, 103)
         left.set_yticks([0, 25, 50, 75, 100])
         left.set_ylabel(f"{target}\nGap drop (%)", color=rule_color[target])
         left.axhline(0, color=plot_style.CHANCE_COLOR, ls=":", lw=0.6)
@@ -189,15 +189,16 @@ def fig_shared_cue():
         right.plot(layers, random_p95, color=plot_style.RANDOM_COLOR, ls="--", lw=0.8)
         right.plot(layers, random_max, color=plot_style.BASE_COLOR, ls=":", lw=0.8)
         right.plot(layers, shared, color=rule_color[target], marker="D", lw=1.2, ms=3.2)
-        right.set_ylim(0, 5)
-        right.set_yticks([0, 1, 2, 3, 4, 5])
+        right.set_ylim(-1.45, 3.55)
+        right.set_yticks([-1, 0, 1, 2, 3])
         right.axhline(0, color=plot_style.CHANCE_COLOR, ls=":", lw=0.6)
         missing = [layer for layer in layers if f"{target}_L{layer}" not in data]
         for layer in missing:
-            left.text(layer, 97, "not run", rotation=90, ha="center", va="top", fontsize=6.2)
-            right.text(layer, 4.8, "not run", rotation=90, ha="center", va="top", fontsize=6.2)
-    plot_style.panel_title(axes[0, 0], "a", "All interventions (0–100%)")
-    plot_style.panel_title(axes[0, 1], "b", "Shared cue vs random (0–5%)")
+            for ax in (left, right):
+                ax.text(layer, .96, "not run", transform=ax.get_xaxis_transform(),
+                        rotation=90, ha="center", va="top", fontsize=6.2)
+    plot_style.panel_title(axes[0, 0], "a", "All interventions")
+    plot_style.panel_title(axes[0, 1], "b", "Shared cue vs random (zoom)")
     for ax in axes[-1]:
         ax.set_xlabel("Layer")
         ax.set_xticks(layers)

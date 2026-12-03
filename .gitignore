@@ -234,3 +234,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local figure caches and export bundles
+.DS_Store
+.mplcache/
+.pycache/
+figures/**/*.zip
+figures/*.zip
+figures/results/paper_figures_*/
+*.code-workspace
